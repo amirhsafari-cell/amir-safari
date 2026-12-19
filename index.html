@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>امیر صفری | RAYN</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e1a2b'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' fill='%23e2c27d' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+  <title>مرکز مشاوره روانشناسی و حقوقی پیوند</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e1a2b'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Arial' font-weight='bold' fill='%23e2c27d' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <meta name="theme-color" content="#0e1a2b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مرکز پیوند" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D9%85%D8%B1%DA%A9%D8%B2%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%BE%DB%8C%D9%88%D9%86%D8%AF%22%2C%22short_name%22%3A%22%D9%BE%DB%8C%D9%88%D9%86%D8%AF%22%2C%22start_url%22%3A%22.%2Findex.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230e1a2b%22%2C%22theme_color%22%3A%22%230e1a2b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bcharset%3Dutf-8%2C%253Csvg%2520xmlns%253D'http%253A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%253D'0%25200%2520100%2520100'%253E%253Crect%2520width%253D'100'%2520height%253D'100'%2520rx%253D'22'%2520fill%253D'%25230e1a2b'%2F%253E%253Ctext%2520x%253D'50'%2520y%253D'72'%2520font-size%253D'60'%2520font-family%253D'Arial'%2520font-weight%253D'bold'%2520fill%253D'%2523e2c27d'%2520text-anchor%253D'middle'%253EP%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%2C%22shortcuts%22%3A%5B%7B%22name%22%3A%22%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%DA%A9%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D9%86%DA%A9%22%2C%22url%22%3A%22.%2Findex.html%23share%22%7D%2C%7B%22name%22%3A%22%DA%A9%D9%BE%DB%8C%20%D9%84%DB%8C%D9%86%DA%A9%22%2C%22url%22%3A%22.%2Findex.html%23copy%22%7D%5D%7D" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
@@ -16,6 +24,12 @@
       --card-bg: #fffdf9;
       --gold: #c69c4d;
       --gold-light: #e2c27d;
+      --psy: #008F7A;
+      --psy-light: #2AB0A0;
+      --psy-pale: #8AD6CC;
+      --psy-dark: #006B5B;
+      --psy-tint: rgba(0, 150, 136, 0.08);
+      --psy-border: rgba(0, 150, 136, 0.36);
       --text: #182230;
       --muted: #5c6878;
       --border: rgba(198, 156, 77, 0.28);
@@ -35,9 +49,279 @@
       color: var(--text);
     }
 
-    .card {
+    .app { width: 100%; max-width: 430px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .home-hero {
+      background: linear-gradient(155deg, var(--navy-2) 0%, var(--navy) 100%);
+      padding: 44px 22px 40px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    .home-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(226, 194, 125, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .frame-a {
+      display: inline-block;
+      margin: 0 auto;
+      padding: 7px;
+      border-radius: 38px;
+      border: 1.5px solid rgba(226, 194, 125, 0.6);
+      box-shadow: 0 0 22px rgba(226, 194, 125, 0.16);
+      position: relative;
+      z-index: 2;
+    }
+
+    .home-logo {
+      width: 230px;
+      height: auto;
+      display: block;
+      border-radius: 32px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      background: #fff;
+    }
+
+    .home-body { padding: 22px 18px; }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .service-tile {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 10px 16px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 6px 14px rgba(14, 26, 43, 0.06);
+    }
+
+    .service-tile:hover {
+      border-color: rgba(198, 156, 77, 0.55);
+      box-shadow: 0 10px 20px rgba(14, 26, 43, 0.12);
+    }
+
+    .service-tile:active { transform: scale(0.97); }
+
+    .service-logo-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #fff;
+      border: 1px solid rgba(198, 156, 77, 0.35);
+      box-shadow: inset 0 0 0 2px rgba(226, 194, 125, 0.10);
+      padding: 8px;
+    }
+
+    .service-logo-wrap img {
       width: 100%;
-      max-width: 430px;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .service-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.75;
+      min-height: 3.5em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .service-name .line { display: block; }
+
+    .service-cta {
+      margin-top: auto;
+      font-size: 10px;
+      font-weight: 700;
+      color: #8f6922;
+      background: rgba(226, 194, 125, 0.22);
+      border: 1px solid rgba(198, 156, 77, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .service-tile.psy {
+      background: linear-gradient(180deg, #F0FBF9 0%, var(--cream) 100%);
+      border-color: var(--psy-border);
+    }
+
+    .service-tile.psy:hover { border-color: rgba(0, 150, 136, 0.65); }
+
+    .service-tile.psy .service-logo-wrap {
+      border-color: var(--psy-border);
+      box-shadow: inset 0 0 0 2px rgba(0, 150, 136, 0.10);
+    }
+
+    .service-tile.psy .service-cta {
+      color: var(--psy-dark);
+      background: rgba(0, 150, 136, 0.12);
+      border-color: var(--psy-border);
+    }
+
+    .address-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease;
+      margin-bottom: 2px;
+    }
+
+    .address-tile:active { transform: scale(0.98); }
+
+    .address-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .address-icon svg { width: 18px; height: 18px; }
+
+    .address-text { min-width: 0; flex: 1; }
+
+    .address-label {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .address-value {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .address-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1a1206;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(198, 156, 77, 0.35);
+    }
+
+    .address-chip svg { width: 11px; height: 11px; }
+
+    #view-psy .address-tile { border-color: var(--psy-border); }
+    #view-psy .address-icon {
+      color: var(--psy);
+      border-color: var(--psy-border);
+      background: var(--psy-tint);
+    }
+
+    .save-flash {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1f3a5c 0%, #162842 55%, #0e1a2b 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.5;
+      border: 1.5px solid rgba(226, 194, 125, 0.55);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(14, 26, 43, 0.35),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+      animation: pulseSave 2.2s ease-in-out infinite;
+    }
+
+    .save-flash:active {
+      transform: scale(0.97);
+      animation: none;
+    }
+
+    .save-flash svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--gold-light);
+    }
+
+    .save-flash .warn-line {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-top: 3px;
+    }
+
+    @keyframes pulseSave {
+      0%, 100% { box-shadow: 0 10px 24px rgba(14, 26, 43, 0.35), inset 0 1px 0 rgba(255,255,255,0.08); }
+      50% { box-shadow: 0 14px 32px rgba(14, 26, 43, 0.50), 0 0 0 3px rgba(226,194,125,0.18), inset 0 1px 0 rgba(255,255,255,0.10); }
+    }
+
+    .card {
       background: var(--card-bg);
       border-radius: 28px;
       overflow: hidden;
@@ -47,7 +331,7 @@
 
     .top-banner {
       background: linear-gradient(155deg, var(--navy-2) 0%, var(--navy) 100%);
-      padding: 20px 20px 76px;
+      padding: 18px 18px 74px;
       position: relative;
       color: #fff;
     }
@@ -60,73 +344,54 @@
       pointer-events: none;
     }
 
-    .header-logos {
+    #view-psy .top-banner {
+      background: linear-gradient(155deg, #EAF6FD 0%, #D9EEFA 100%);
+      color: var(--navy);
+    }
+
+    #view-psy .top-banner::after {
+      background: radial-gradient(circle at 85% 15%, rgba(55, 187, 254, 0.18), transparent 55%);
+    }
+
+    .banner-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      margin-bottom: 12px;
     }
 
-    .brand-box,
-    .org-box {
-      display: flex;
+    .back-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: transparent;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(226, 194, 125, 0.35);
-      border-radius: 16px;
-      padding: 5px 8px;
-    }
-
-    /* قاب نرم و گرد دور لوگو RAYN بدون حذف پس‌زمینه خاکستری */
-    .brand-logo-frame {
-      height: 60px;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid rgba(226, 194, 125, 0.28);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    .brand-logo {
-      height: 100%;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
       color: var(--gold-light);
-      line-height: 1.2;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
     }
 
-    .brand-sub {
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.78);
-      line-height: 1.3;
-      max-width: 150px;
-    }
+    .back-btn svg { width: 13px; height: 13px; }
 
-    .org-logo {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 50%;
-      display: block;
+    #view-psy .back-btn {
+      color: #0a6a94;
+      border-color: rgba(0, 125, 187, 0.35);
+      background: rgba(255, 255, 255, 0.75);
     }
 
     .avatar-wrap {
       position: relative;
       z-index: 3;
-      margin: -62px auto 12px;
+      margin: -60px auto 12px;
       width: 124px;
       height: 124px;
       border-radius: 50%;
@@ -159,17 +424,18 @@
     }
 
     .name {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--navy);
       margin-bottom: 4px;
     }
 
     .role {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #8f6922;
       margin-bottom: 6px;
+      line-height: 1.7;
     }
 
     .info-section { padding: 14px 22px 6px; }
@@ -182,11 +448,9 @@
       text-decoration: none;
       color: inherit;
       border-bottom: 1px solid rgba(198, 156, 77, 0.14);
-      transition: transform 0.15s ease;
     }
 
     .info-row:last-child { border-bottom: none; }
-    .info-row:active { transform: scale(0.98); }
 
     .info-icon {
       width: 38px;
@@ -220,23 +484,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .nav-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #1a1206;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 7px 10px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      margin-inline-start: auto;
-      box-shadow: 0 4px 10px rgba(198, 156, 77, 0.35);
-    }
-
-    .nav-chip svg { width: 12px; height: 12px; }
 
     .actions {
       display: grid;
@@ -305,6 +552,21 @@
     .social-btn.telegram { background: rgba(55, 187, 254, 0.08); border: 1px solid rgba(55, 187, 254, 0.32); color: #007dbb; }
     .social-btn.bale { background: rgba(0, 184, 92, 0.08); border: 1px solid rgba(0, 184, 92, 0.34); color: #009a4e; }
     .social-btn.rubika { background: rgba(0, 180, 216, 0.08); border: 1px solid rgba(0, 180, 216, 0.34); color: #008ba3; }
+    .social-btn.eitaa { background: rgba(255, 130, 0, 0.08); border: 1px solid rgba(255, 130, 0, 0.34); color: #d26900; }
+
+    /* صفحه دکتر: چیدمان شبکه‌ای انعطاف‌پذیر برای ۳ کاشی (اینستاگرام، تلگرام، ایتا) */
+    #view-psy .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 4px 22px 12px;
+    }
+
+    #view-psy .social-btn {
+      flex: 0 1 calc(50% - 5px);
+      min-width: 0;
+    }
 
     .save-section {
       display: flex;
@@ -313,41 +575,37 @@
       padding: 0 22px 20px;
     }
 
-    .btn-save {
-      width: 100%;
-      background: linear-gradient(135deg, var(--navy-2), var(--navy));
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(14, 26, 43, 0.22);
+    #view-psy .avatar-wrap {
+      background: linear-gradient(135deg, var(--psy-pale), var(--psy));
     }
 
-    .home-hint-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      background: transparent;
-      border: 1px dashed rgba(198, 156, 77, 0.45);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 10px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background 0.15s ease;
+    #view-psy .role { color: var(--psy-dark); }
+    #view-psy .profile-info { border-bottom-color: var(--psy-border); }
+
+    #view-psy .btn-primary {
+      background: linear-gradient(135deg, var(--psy-light), var(--psy));
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(0, 143, 122, 0.32);
     }
 
-    .home-hint-btn:active { background: var(--cream); }
-    .home-hint-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-    .save-note {
-      font-size: 10.5px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.8;
-      padding: 0 4px;
+    #view-psy .btn-outline {
+      border-color: var(--psy-border);
+      color: var(--psy-dark);
     }
+
+    #view-psy .btn-outline:active { background: var(--psy-tint); }
+
+    #view-psy .info-icon {
+      color: var(--psy);
+      border-color: var(--psy-border);
+      background: var(--psy-tint);
+    }
+
+    #view-psy .save-flash {
+      border-color: rgba(0, 125, 187, 0.45);
+    }
+    #view-psy .save-flash svg { color: #8AD6CC; }
+    #view-psy .save-flash .warn-line { color: #8AD6CC; }
 
     .toast {
       position: fixed;
@@ -430,192 +688,379 @@
     }
 
     .modal .btn { width: 100%; }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
 
-  <main class="card">
+  <div class="app">
 
-    <div class="top-banner">
-      <div class="header-logos">
+    <!-- ==================== صفحه ۱: اصلی ==================== -->
+    <section class="view active" id="view-home">
+      <div class="home-card">
 
-        <div class="brand-box">
-          <div class="brand-logo-frame">
+        <div class="home-hero">
+          <div class="frame-a">
+            <img class="home-logo"
+              src="https://uploadkon.ir/uploads/c4ec17_26IMG-20261218-012337-328.jpg"
+              alt="مرکز مشاوره پیوند">
+          </div>
+        </div>
+
+        <div class="home-body">
+          <div class="service-grid">
+
+            <a class="service-tile" href="#law" id="goLaw">
+              <div class="service-logo-wrap">
+                <img
+                  src="https://uploadkon.ir/uploads/5a9b17_26Kanoon-vokala-DorBori-com-thum.png"
+                  alt="خدمات حقوقی و وکالتی"
+                />
+              </div>
+              <div class="service-name">
+                <span class="line">خدمات</span>
+                <span class="line">حقوقی و وکالتی</span>
+              </div>
+              <div class="service-cta">مشاهده</div>
+            </a>
+
+            <a class="service-tile psy" href="#psy" id="goPsy">
+              <div class="service-logo-wrap">
+                <img
+                  src="https://uploadkon.ir/uploads/120c17_26Untitled-1-151-1-.jpg"
+                  alt="خدمات روانشناسی و مشاوره"
+                />
+              </div>
+              <div class="service-name">
+                <span class="line">خدمات</span>
+                <span class="line">روانشناسی و مشاوره</span>
+              </div>
+              <div class="service-cta">مشاهده</div>
+            </a>
+
+          </div>
+
+          <button class="save-flash" data-home-hint="1" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <path d="M11 18h2"/>
+            </svg>
+            <span>
+              ذخیره کنید
+              <span class="warn-line">برای دسترسی مجدد ذخیره کنید، در غیر این صورت پاک می‌شود</span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۲: پروفایل حقوقی ==================== -->
+    <section class="view" id="view-law">
+      <div class="card">
+
+        <div class="top-banner">
+          <div class="banner-bar">
+            <a class="back-btn" href="#home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+              بازگشت به صفحه اصلی
+            </a>
+          </div>
+        </div>
+
+        <div class="avatar-wrap">
+          <div class="avatar-inner">
             <img
-              class="brand-logo"
-              alt="RAYN"
-              src="https://uploadkon.ir/uploads/a38417_26IMG-20260206-161349-868.jpg"
+              alt="امیر صفری"
+              src="https://uploadkon.ir/uploads/d4c717_261766599307420-1-1-.jpg"
             />
           </div>
-          <div>
-            <div class="brand-title">RAYN</div>
-            <div class="brand-sub">مجموعه مشاوره روانشناسی و حقوقی</div>
+        </div>
+
+        <section class="profile-info">
+          <h1 class="name">امیر صفری</h1>
+          <p class="role">کارآموز وکالت</p>
+        </section>
+
+        <section class="info-section">
+          <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M7 10h4M7 14h8"/>
+              </svg>
+            </span>
+            <span class="info-text">
+              <span class="info-label">حوزه فعالیت</span>
+              <span class="info-value">وکالت کلیه دعاوی حقوقی</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="actions">
+          <a class="btn btn-primary" href="tel:+989120450384">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+            </svg>
+            تماس
+          </a>
+
+          <a class="btn btn-primary" href="mailto:Amir.h.safari@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 6L2 7"/>
+            </svg>
+            ایمیل
+          </a>
+
+          <button class="btn btn-outline" data-save-contact="law" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M12 15V3"/>
+            </svg>
+            ذخیره مخاطب
+          </button>
+
+          <button class="btn btn-outline" data-share-page="law" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+            </svg>
+            اشتراک‌گذاری
+          </button>
+        </section>
+
+        <section class="social-row">
+          <a class="social-btn instagram" href="https://www.instagram.com/amirsafarilawyer/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            اینستاگرام
+          </a>
+
+          <a class="social-btn telegram" href="https://t.me/Amirhoseinsafari62" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+            تلگرام
+          </a>
+
+          <a class="social-btn bale" href="https://ble.ir/amirhoseinsafari" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.5 2.5 L5.5 6.5 A8.5 8.5 0 1 0 6.5 5.5 Z" fill="currentColor"/>
+              <path d="M7.5 12 L10.5 15 L16 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            بله
+          </a>
+
+          <a class="social-btn rubika" href="https://rubika.ir/Amirhoseinsafari62" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>
+              <circle cx="9" cy="11.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15" cy="11.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            روبیکا
+          </a>
+        </section>
+
+        <section class="save-section">
+
+          <a class="address-tile" href="https://nshn.ir/5fsb14QBWJF2vv" target="_blank" rel="noopener">
+            <span class="address-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span class="address-text">
+              <span class="address-label">آدرس دفتر</span>
+              <span class="address-value">مشهد، امامت ۱۱، پلاک ۵۵ — مرکز مشاوره پیوند</span>
+            </span>
+            <span class="address-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+              </svg>
+              مسیریابی
+            </span>
+          </a>
+
+          <button class="save-flash" data-home-hint="1" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <path d="M11 18h2"/>
+            </svg>
+            <span>
+              ذخیره کنید
+              <span class="warn-line">برای دسترسی مجدد ذخیره کنید، در غیر این صورت پاک می‌شود</span>
+            </span>
+          </button>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۳: پروفایل روانشناسی ==================== -->
+    <section class="view" id="view-psy">
+      <div class="card">
+
+        <div class="top-banner">
+          <div class="banner-bar">
+            <a class="back-btn" href="#home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+              بازگشت به صفحه اصلی
+            </a>
           </div>
         </div>
 
-        <div class="org-box" title="مرکز مشاوره پیوند">
-          <img
-            class="org-logo"
-            alt="مرکز مشاوره پیوند"
-            src="https://uploadkon.ir/uploads/bbfd17_26daaad.png"
-          />
+        <div class="avatar-wrap">
+          <div class="avatar-inner">
+            <img
+              alt="دکتر ریحانه یوسفی پور"
+              src="https://uploadkon.ir/uploads/eafb17_263.jpg"
+            />
+          </div>
         </div>
 
+        <section class="profile-info">
+          <h1 class="name">دکتر ریحانه یوسفی پور</h1>
+          <p class="role">مدرس دانشگاه</p>
+        </section>
+
+        <section class="info-section">
+          <div class="info-row">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M7 10h4M7 14h8"/>
+              </svg>
+            </span>
+            <span class="info-text">
+              <span class="info-label">حوزه فعالیت</span>
+              <span class="info-value">روانشناس و مشاور نوجوان و خانواده</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="actions">
+          <a class="btn btn-primary" href="tel:+989383586996">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+            </svg>
+            تماس
+          </a>
+
+          <a class="btn btn-primary" href="mailto:example@email.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 6L2 7"/>
+            </svg>
+            ایمیل
+          </a>
+
+          <button class="btn btn-outline" data-save-contact="psy" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M12 15V3"/>
+            </svg>
+            ذخیره مخاطب
+          </button>
+
+          <button class="btn btn-outline" data-share-page="psy" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+            </svg>
+            اشتراک‌گذاری
+          </button>
+        </section>
+
+        <section class="social-row">
+          <a class="social-btn instagram" href="https://www.instagram.com/dr.reyhaneyousefipoor" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            اینستاگرام
+          </a>
+
+          <a class="social-btn telegram" href="https://t.me/yousefipoor1399" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+            تلگرام
+          </a>
+
+          <a class="social-btn eitaa" href="https://eitaa.com/yousefipoor1399" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a9 9 0 0 1 9 9 9 9 0 0 1-13.6 7.8L3 21l1.2-4.4A9 9 0 0 1 12 3z"/>
+              <circle cx="8.5" cy="12" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            ایتا
+          </a>
+        </section>
+
+        <section class="save-section">
+
+          <a class="address-tile" href="https://nshn.ir/5fsb14QBWJF2vv" target="_blank" rel="noopener">
+            <span class="address-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span class="address-text">
+              <span class="address-label">آدرس دفتر</span>
+              <span class="address-value">مشهد، امامت ۱۱، پلاک ۵۵ — مرکز مشاوره پیوند</span>
+            </span>
+            <span class="address-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+              </svg>
+              مسیریابی
+            </span>
+          </a>
+
+          <button class="save-flash" data-home-hint="1" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"/>
+              <path d="M11 18h2"/>
+            </svg>
+            <span>
+              ذخیره کنید
+              <span class="warn-line">برای دسترسی مجدد ذخیره کنید، در غیر این صورت پاک می‌شود</span>
+            </span>
+          </button>
+        </section>
+
       </div>
-    </div>
-
-    <div class="avatar-wrap">
-      <div class="avatar-inner">
-        <img
-          alt="امیر صفری"
-          src="https://uploadkon.ir/uploads/d4c717_261766599307420-1-1-.jpg"
-        />
-      </div>
-    </div>
-
-    <section class="profile-info">
-      <h1 class="name">امیر صفری</h1>
-      <p class="role">کارآموز وکالت</p>
     </section>
 
-    <section class="info-section">
-
-      <div class="info-row">
-        <span class="info-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="M7 10h4M7 14h8"/>
-          </svg>
-        </span>
-        <span class="info-text">
-          <span class="info-label">حوزه فعالیت</span>
-          <span class="info-value">وکالت کلیه دعاوی حقوقی</span>
-        </span>
-      </div>
-
-      <a class="info-row" href="https://nshn.ir/5fsb14QBWJF2vv" target="_blank" rel="noopener">
-        <span class="info-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-        </span>
-        <span class="info-text">
-          <span class="info-label">نشانی دفتر</span>
-          <span class="info-value">مشهد، امامت ۱۱، پلاک ۵۵</span>
-        </span>
-        <span class="nav-chip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 11l19-9-9 19-2-8-8-2z"/>
-          </svg>
-          مسیریابی
-        </span>
-      </a>
-
-    </section>
-
-    <section class="actions">
-
-      <a class="btn btn-primary" href="tel:+989120450384">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
-        </svg>
-        تماس
-      </a>
-
-      <a class="btn btn-primary" href="mailto:Amir.h.safari@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <path d="m22 7-10 6L2 7"/>
-        </svg>
-        ایمیل
-      </a>
-
-      <button class="btn btn-outline" id="saveContact" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <path d="m7 10 5 5 5-5"/>
-          <path d="M12 15V3"/>
-        </svg>
-        ذخیره مخاطب
-      </button>
-
-      <button class="btn btn-outline" id="shareBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"/>
-          <circle cx="6" cy="12" r="3"/>
-          <circle cx="18" cy="19" r="3"/>
-          <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
-        </svg>
-        اشتراک‌گذاری
-      </button>
-
-    </section>
-
-    <section class="social-row">
-
-      <a class="social-btn instagram" href="https://www.instagram.com/amirsafarilawyer/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-        </svg>
-        اینستاگرام
-      </a>
-
-      <a class="social-btn telegram" href="https://t.me/Amirhoseinsafari62" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-        </svg>
-        تلگرام
-      </a>
-
-      <a class="social-btn bale" href="https://ble.ir/amirhoseinsafari" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M2.5 2.5 L5.5 6.5 A8.5 8.5 0 1 0 6.5 5.5 Z" fill="currentColor"/>
-          <path d="M7.5 12 L10.5 15 L16 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        </svg>
-        بله
-      </a>
-
-      <a class="social-btn rubika" href="https://rubika.ir/Amirhoseinsafari62" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>
-          <circle cx="9" cy="11.5" r="1" fill="currentColor" stroke="none"/>
-          <circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/>
-          <circle cx="15" cy="11.5" r="1" fill="currentColor" stroke="none"/>
-        </svg>
-        روبیکا
-      </a>
-
-    </section>
-
-    <section class="save-section">
-      <button class="btn btn-save" id="savePageBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-        </svg>
-        ذخیره لینک این صفحه
-      </button>
-
-      <button class="home-hint-btn" id="homeHintBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="7" y="2" width="10" height="20" rx="2"/>
-          <path d="M11 18h2"/>
-        </svg>
-        افزودن به صفحه اصلی گوشی
-      </button>
-
-      <p class="save-note">
-        اگر صفحه را از اسکنر باز کرده‌ای و با زدن «بک» بسته می‌شود، لینک را ذخیره کن یا به صفحه اصلی اضافه کن تا همیشه در دسترس باشد.
-      </p>
-    </section>
-
-  </main>
+  </div>
 
   <div class="modal-overlay" id="homeModal">
     <div class="modal">
-      <h3>افزودن به صفحه اصلی گوشی</h3>
+      <h3>ذخیره روی صفحه اصلی گوشی</h3>
       <p>با این کار یک آیکون روی صفحه اصلی گوشی ساخته می‌شود که هر وقت خواستی با یک لمس پروفایل را باز کنی.</p>
 
       <div class="modal-block">
@@ -632,21 +1077,126 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal">
+      <h3>ذخیره مخاطب</h3>
+      <p>برای ذخیره شماره و اطلاعات تماس:</p>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="directVcfLink" href="#" download="Contact.vcf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M19 8v6M22 11h-6"/>
+          </svg>
+          افزودن / دانلود مخاطب (.vcf)
+        </a>
+
+        <button class="btn btn-outline" id="copyPhoneBtn" type="button">
+          کپی شماره تماس
+        </button>
+
+        <button class="btn btn-outline" id="copyEmailBtn" type="button">
+          کپی ایمیل
+        </button>
+      </div>
+
+      <div class="modal-block" style="margin-top: 12px; margin-bottom: 0;">
+        <strong>نکته مهم</strong>
+        اگر داخل تلگرام، اینستاگرام یا اسکنر هستید و دکمه ذخیره کار نکرد، از منوی بالا گزینه «باز کردن در مرورگر / Open in Browser» را بزنید. یا شماره را کپی کنید و دستی در مخاطبین بچسبانید.
+      </div>
+
+      <button class="btn btn-outline" id="closeContactModal" type="button" style="margin-top: 10px;">بستن</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    const PROFILE = {
-      firstName: "امیر",
-      lastName: "صفری",
-      fullName: "امیر صفری",
-      title: "کارآموز وکالت",
-      phone: "+989120450384",
-      email: "Amir.h.safari@gmail.com",
-      address: "مشهد، امامت ۱۱، پلاک ۵۵",
-      mapUrl: "https://nshn.ir/5fsb14QBWJF2vv",
-      org: "مرکز مشاوره پیوند",
-      website: "https://nshn.ir/5fsb14QBWJF2vv"
+    const PROFILES = {
+      home: {
+        id: "home",
+        fullName: "مرکز مشاوره روانشناسی و حقوقی پیوند",
+        title: "مرکز مشاوره روانشناسی و حقوقی پیوند",
+        website: "https://amirhsafari-cell.github.io/amir-safari/",
+        fileName: "Peyvand.vcf"
+      },
+      law: {
+        id: "law",
+        firstName: "امیر",
+        lastName: "صفری",
+        fullName: "امیر صفری",
+        title: "کارآموز وکالت",
+        phone: "+989120450384",
+        phoneDisplay: "۰۹۱۲۰۴۵۰۳۸۴",
+        email: "Amir.h.safari@gmail.com",
+        org: "مرکز مشاوره پیوند",
+        website: "https://amirhsafari-cell.github.io/amir-safari/",
+        fileName: "Amir-Safari.vcf"
+      },
+      psy: {
+        id: "psy",
+        firstName: "ریحانه",
+        lastName: "یوسفی پور",
+        fullName: "دکتر ریحانه یوسفی پور",
+        title: "مدرس دانشگاه",
+        phone: "+989383586996",
+        phoneDisplay: "۰۹۳۸۳۵۸۶۹۹۶",
+        email: "example@email.com",
+        org: "مرکز مشاوره پیوند",
+        website: "https://amirhsafari-cell.github.io/amir-safari/",
+        fileName: "Dr-Reyhaneh-Yousefpour.vcf"
+      }
     };
+
+    let activeProfileKey = "law";
+
+    const views = {
+      home: document.getElementById("view-home"),
+      law: document.getElementById("view-law"),
+      psy: document.getElementById("view-psy")
+    };
+
+    function showView(name) {
+      if (!views[name]) name = "home";
+      Object.values(views).forEach(v => v.classList.remove("active"));
+      views[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (name === "home") {
+        document.title = "مرکز مشاوره روانشناسی و حقوقی پیوند";
+      } else if (name === "law") {
+        activeProfileKey = "law";
+        document.title = "امیر صفری | مرکز مشاوره پیوند";
+      } else if (name === "psy") {
+        activeProfileKey = "psy";
+        document.title = "دکتر ریحانه یوسفی پور | مرکز مشاوره پیوند";
+      }
+    }
+
+    function handleHash() {
+      const hash = (location.hash || "#home").replace("#", "");
+      if (hash === "share") {
+        showView("home");
+        setTimeout(() => {
+          if (navigator.share) {
+            navigator.share({ title: "مرکز مشاوره پیوند", url: location.href.split("#")[0] });
+          } else {
+            copyText(location.href.split("#")[0]).then(ok => showToast(ok ? "لینک کپی شد" : "لینک را از نوار آدرس کپی کن"));
+          }
+        }, 200);
+        return;
+      }
+      if (hash === "copy") {
+        showView("home");
+        copyText(location.href.split("#")[0]).then(ok => showToast(ok ? "لینک کپی شد" : "لینک را از نوار آدرس کپی کن"));
+        return;
+      }
+      showView(hash);
+    }
+
+    window.addEventListener("hashchange", handleHash);
+    handleHash();
 
     async function copyText(text) {
       try {
@@ -676,85 +1226,17 @@
       return [
         "BEGIN:VCARD",
         "VERSION:3.0",
+        "CHARSET=UTF-8",
         `N:${data.lastName};${data.firstName};;;`,
         `FN:${data.fullName}`,
         `TITLE:${data.title}`,
         `ORG:${data.org}`,
         `TEL;TYPE=CELL:${data.phone}`,
         `EMAIL;TYPE=WORK:${data.email}`,
-        `ADR;TYPE=WORK:;;${data.address};;;;`,
         `URL:${data.website}`,
         "END:VCARD"
       ].join("\r\n");
     }
-
-    document.getElementById("saveContact").addEventListener("click", function () {
-      const blob = new Blob([buildVCard(PROFILE)], { type: "text/vcard;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Amir-Safari.vcf";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("فایل مخاطب دانلود شد");
-    });
-
-    document.getElementById("shareBtn").addEventListener("click", async function () {
-      const shareData = {
-        title: PROFILE.fullName,
-        text: `${PROFILE.fullName} — ${PROFILE.title}`,
-        url: window.location.href
-      };
-
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else {
-          const ok = await copyText(window.location.href);
-          showToast(ok ? "لینک پروفایل کپی شد" : "لطفاً لینک را از نوار آدرس کپی کن");
-        }
-      } catch (err) {}
-    });
-
-    document.getElementById("savePageBtn").addEventListener("click", async function () {
-      const shareData = {
-        title: "امیر صفری | کارآموز وکالت",
-        text: "پروفایل امیر صفری — کارآموز وکالت\n" + window.location.href,
-        url: window.location.href
-      };
-
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-          showToast("لینک را در سیو مسیج یا یادداشت خودت نگه دار");
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-
-      const ok = await copyText(window.location.href);
-      showToast(ok
-        ? "لینک کپی شد — در یادداشت یا چت شخصی خودت نگه دار"
-        : "لطفاً لینک را از نوار آدرس مرورگر کپی کن"
-      );
-    });
-
-    const homeModal = document.getElementById("homeModal");
-
-    document.getElementById("homeHintBtn").addEventListener("click", function () {
-      homeModal.classList.add("show");
-    });
-
-    document.getElementById("closeHomeModal").addEventListener("click", function () {
-      homeModal.classList.remove("show");
-    });
-
-    homeModal.addEventListener("click", function (e) {
-      if (e.target === homeModal) homeModal.classList.remove("show");
-    });
 
     let toastTimer;
     function showToast(message) {
@@ -764,6 +1246,141 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
     }
+
+    const contactModal = document.getElementById("contactModal");
+
+    function openContactModal(profile) {
+      const vcard = buildVCard(profile);
+      const dataUri = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      const link = document.getElementById("directVcfLink");
+      if (isIOS) {
+        link.href = dataUri;
+        link.removeAttribute("download");
+      } else {
+        link.href = blobUrl;
+        link.setAttribute("download", profile.fileName || "Contact.vcf");
+      }
+
+      document.getElementById("copyPhoneBtn").textContent =
+        "کپی شماره تماس (" + (profile.phoneDisplay || profile.phone) + ")";
+
+      contactModal.classList.add("show");
+    }
+
+    document.querySelectorAll("[data-save-contact]").forEach(btn => {
+      btn.addEventListener("click", async function () {
+        const key = this.getAttribute("data-save-contact");
+        const profile = PROFILES[key];
+        if (!profile) return;
+
+        const vcard = buildVCard(profile);
+        const file = new File([vcard], profile.fileName || "Contact.vcf", { type: "text/vcard" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: profile.fullName,
+              text: "ذخیره مخاطب " + profile.fullName
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        openContactModal(profile);
+      });
+    });
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", async function () {
+      const profile = PROFILES[activeProfileKey] || PROFILES.law;
+      const phone = (profile.phone || "").replace("+98", "0");
+      const ok = await copyText(phone);
+      showToast(ok ? "شماره تماس کپی شد" : "لطفاً شماره را دستی وارد کنید");
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async function () {
+      const profile = PROFILES[activeProfileKey] || PROFILES.law;
+      const ok = await copyText(profile.email || "");
+      showToast(ok ? "ایمیل کپی شد" : "لطفاً ایمیل را دستی وارد کنید");
+    });
+
+    document.getElementById("closeContactModal").addEventListener("click", function () {
+      contactModal.classList.remove("show");
+    });
+
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) contactModal.classList.remove("show");
+    });
+
+    function getShareUrlFor(profileKey) {
+      const base = location.href.split("#")[0];
+      return base + "#" + profileKey;
+    }
+
+    document.querySelectorAll("[data-share-page]").forEach(btn => {
+      btn.addEventListener("click", async function () {
+        const key = this.getAttribute("data-share-page");
+        const profile = PROFILES[key];
+        const url = getShareUrlFor(key);
+
+        const shareData = {
+          title: profile.fullName + " | مرکز مشاوره پیوند",
+          text: profile.fullName + " — " + profile.title,
+          url: url
+        };
+
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else {
+            const ok = await copyText(url);
+            showToast(ok ? "لینک پروفایل کپی شد" : "لطفاً لینک را از نوار آدرس کپی کن");
+          }
+        } catch (err) {}
+      });
+    });
+
+    const homeModal = document.getElementById("homeModal");
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function openHomeHint() {
+      homeModal.classList.add("show");
+    }
+
+    document.querySelectorAll("[data-home-hint]").forEach(btn => {
+      btn.addEventListener("click", async function () {
+        if (deferredPrompt) {
+          try {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            return;
+          } catch (e) {}
+        }
+        openHomeHint();
+      });
+    });
+
+    document.getElementById("closeHomeModal").addEventListener("click", function () {
+      homeModal.classList.remove("show");
+    });
+
+    homeModal.addEventListener("click", function (e) {
+      if (e.target === homeModal) homeModal.classList.remove("show");
+    });
   </script>
 
 </body>
