@@ -94,6 +94,20 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
 .btn-outline{background:transparent;border:1px solid var(--border);color:var(--navy)}
 .btn-outline:active{background:var(--cream)}
 
+.btn-reserve{
+  background:linear-gradient(135deg,#1f3a5c 0%,#162842 55%,#0e1a2b 100%);
+  color:var(--gold-light);
+  border:1.5px solid rgba(226,194,125,.55);
+  box-shadow:0 8px 18px rgba(14,26,43,.30);
+}
+.btn-reserve svg{color:var(--gold-light)}
+.btn-reserve:active{transform:scale(.97)}
+#view-psy .btn-reserve{
+  border-color:rgba(0,125,187,.5);
+  color:#8AD6CC;
+}
+#view-psy .btn-reserve svg{color:#8AD6CC}
+
 .social-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 22px 12px}
 .social-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border-radius:14px;font-size:12.5px;font-weight:700;text-decoration:none;transition:transform .15s ease}
 .social-btn svg{width:18px;height:18px;flex-shrink:0}
@@ -107,7 +121,15 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
 #view-psy .social-btn{flex:0 0 calc(50% - 5px)}
 
 .save-section{display:flex;flex-direction:column;gap:10px;padding:0 22px 20px}
-.address-tile{display:flex;align-items:center;gap:10px;width:100%;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:10px 12px;text-decoration:none;color:inherit;transition:transform .15s ease;margin-bottom:2px}
+
+.address-tile{
+  display:flex;align-items:center;gap:10px;width:100%;
+  background:var(--card-bg);border:1px solid var(--border);border-radius:16px;
+  padding:10px 12px;text-decoration:none;color:inherit;
+  transition:transform .15s ease;margin-bottom:2px;
+  font-family:inherit;text-align:right;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+}
 .address-tile:active{transform:scale(.98)}
 .address-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--cream);border:1px solid var(--border);color:var(--gold);flex-shrink:0}
 .address-icon svg{width:18px;height:18px}
@@ -139,6 +161,10 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
 .modal-block strong{display:block;color:var(--navy);font-size:12.5px;margin-bottom:2px;font-weight:800}
 .modal .btn{width:100%;margin-top:8px}
 .modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+
+/* پنل‌های داخل مودال مسیریابی */
+#navMain, #navTaxi { display: block; }
+#navMain[hidden], #navTaxi[hidden] { display: none; }
 
 @media (max-width:360px){
   .save-title{font-size:16.5px}
@@ -230,18 +256,8 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
         تماس
       </a>
 
-      <a class="btn btn-primary" href="mailto:Amir.h.safari@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        ایمیل
-      </a>
-
-      <button class="btn btn-outline" data-save-contact="law" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-        ذخیره مخاطب
-      </button>
-
-      <button class="btn btn-outline" data-open-reserve="1" type="button">
-        <svg style="color:#e2c27d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <button class="btn btn-reserve" data-open-reserve="1" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5.5 7.5 C5.5 5.5 7 4.5 9 4.5 L15 4.5 C17 4.5 18.5 5.5 18.5 7.5"/>
           <circle cx="5.5" cy="9.5" r="2"/>
           <circle cx="18.5" cy="9.5" r="2"/>
@@ -251,6 +267,16 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
         </svg>
         رزرو نوبت
       </button>
+
+      <button class="btn btn-outline" data-save-contact="law" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        ذخیره مخاطب
+      </button>
+
+      <a class="btn btn-outline" href="mailto:Amir.h.safari@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        ایمیل
+      </a>
     </section>
 
     <section class="social-row">
@@ -276,7 +302,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
     </section>
 
     <section class="save-section">
-      <a class="address-tile" href="https://nshn.ir/5fsb14QBWJF2vv" target="_blank" rel="noopener">
+      <button class="address-tile" data-open-nav="1" type="button">
         <span class="address-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         </span>
@@ -288,7 +314,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
           مسیریابی
         </span>
-      </a>
+      </button>
 
       <button class="save-flash" data-copy-share="1" type="button">
         <span class="save-title">کپی و اشتراک‌گذاری</span>
@@ -338,18 +364,8 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
         تماس
       </a>
 
-      <a class="btn btn-primary" href="mailto:reyhane.yousefipoor@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        ایمیل
-      </a>
-
-      <button class="btn btn-outline" data-save-contact="psy" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-        ذخیره مخاطب
-      </button>
-
-      <button class="btn btn-outline" data-open-reserve="1" type="button">
-        <svg style="color:#e2c27d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <button class="btn btn-reserve" data-open-reserve="1" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5.5 7.5 C5.5 5.5 7 4.5 9 4.5 L15 4.5 C17 4.5 18.5 5.5 18.5 7.5"/>
           <circle cx="5.5" cy="9.5" r="2"/>
           <circle cx="18.5" cy="9.5" r="2"/>
@@ -359,6 +375,16 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
         </svg>
         رزرو نوبت
       </button>
+
+      <button class="btn btn-outline" data-save-contact="psy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        ذخیره مخاطب
+      </button>
+
+      <a class="btn btn-outline" href="mailto:reyhane.yousefipoor@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        ایمیل
+      </a>
     </section>
 
     <section class="social-row">
@@ -379,7 +405,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
     </section>
 
     <section class="save-section">
-      <a class="address-tile" href="https://nshn.ir/5fsb14QBWJF2vv" target="_blank" rel="noopener">
+      <button class="address-tile" data-open-nav="1" type="button">
         <span class="address-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         </span>
@@ -391,7 +417,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
           مسیریابی
         </span>
-      </a>
+      </button>
 
       <button class="save-flash" data-copy-share="1" type="button">
         <span class="save-title">کپی و اشتراک‌گذاری</span>
@@ -460,6 +486,72 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
   </div>
 </div>
 
+<!-- 🆕 مودال مسیریابی: دو مرحله‌ای -->
+<div class="modal-overlay" id="navModal">
+  <div class="modal">
+
+    <!-- پنل اول: نقشه / تاکسی -->
+    <div id="navMain">
+      <h3>مسیریابی به مرکز مشاوره پیوند</h3>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="navGeoLink" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+          </svg>
+          مسیریابی با نقشه
+        </a>
+
+        <button class="btn btn-reserve" id="navTaxiBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13l2-6h14l2 6"/>
+            <rect x="3" y="13" width="18" height="5" rx="1.5"/>
+            <circle cx="7" cy="18" r="1.5"/>
+            <circle cx="17" cy="18" r="1.5"/>
+            <path d="M9 10h6"/>
+          </svg>
+          تاکسی بگیرید
+        </button>
+      </div>
+
+      <button class="btn btn-outline" id="closeNavModal" type="button" style="margin-top:10px">بستن</button>
+    </div>
+
+    <!-- پنل دوم: اسنپ / تپسی -->
+    <div id="navTaxi" hidden>
+      <h3>تاکسی بگیرید</h3>
+
+      <div class="modal-actions">
+        <a class="btn btn-reserve" href="https://snapp.ir/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13l2-6h14l2 6"/>
+            <rect x="3" y="13" width="18" height="5" rx="1.5"/>
+            <circle cx="7" cy="18" r="1.5"/>
+            <circle cx="17" cy="18" r="1.5"/>
+            <path d="M9 10h6"/>
+          </svg>
+          اسنپ
+        </a>
+
+        <a class="btn btn-reserve" href="https://tap30.ir/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13l2-6h14l2 6"/>
+            <rect x="3" y="13" width="18" height="5" rx="1.5"/>
+            <circle cx="7" cy="18" r="1.5"/>
+            <circle cx="17" cy="18" r="1.5"/>
+            <path d="M9 10h6"/>
+          </svg>
+          تپسی
+        </a>
+      </div>
+
+      <button class="btn btn-outline" id="backToNav" type="button" style="margin-top:10px">بازگشت</button>
+      <button class="btn btn-outline" id="closeNavModal2" type="button" style="margin-top:8px">بستن</button>
+    </div>
+
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -498,6 +590,8 @@ const PROFILES = {
     fileName: "Dr-Reyhaneh-Yousefpour.vcf"
   }
 };
+
+const ADDRESS_QUERY = "مشهد، امامت ۱۱، پلاک ۵۵";
 
 let activeProfileKey = "home";
 
@@ -685,6 +779,47 @@ document.getElementById("closeReserveModal").addEventListener("click", function 
 reserveModal.addEventListener("click", function (e) {
   if (e.target === reserveModal) reserveModal.classList.remove("show");
 });
+
+/* مودال مسیریابی: دو مرحله‌ای */
+const navModal = document.getElementById("navModal");
+const navMain = document.getElementById("navMain");
+const navTaxi = document.getElementById("navTaxi");
+
+document.querySelectorAll("[data-open-nav]").forEach(btn => {
+  btn.addEventListener("click", function () {
+    navMain.hidden = false;
+    navTaxi.hidden = true;
+    navModal.classList.add("show");
+  });
+});
+
+document.getElementById("navTaxiBtn").addEventListener("click", function () {
+  navMain.hidden = true;
+  navTaxi.hidden = false;
+});
+
+document.getElementById("backToNav").addEventListener("click", function () {
+  navMain.hidden = false;
+  navTaxi.hidden = true;
+});
+
+document.getElementById("closeNavModal").addEventListener("click", function () {
+  navModal.classList.remove("show");
+});
+
+document.getElementById("closeNavModal2").addEventListener("click", function () {
+  navModal.classList.remove("show");
+});
+
+navModal.addEventListener("click", function (e) {
+  if (e.target === navModal) navModal.classList.remove("show");
+});
+
+/* لینک geo: */
+const navGeoLink = document.getElementById("navGeoLink");
+if (navGeoLink) {
+  navGeoLink.href = "geo:0,0?q=" + encodeURIComponent(ADDRESS_QUERY);
+}
 
 function getShareUrlFor(profileKey) {
   const base = location.href.split("#")[0];
