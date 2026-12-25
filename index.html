@@ -162,10 +162,6 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
 .modal .btn{width:100%;margin-top:8px}
 .modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 
-/* پنل‌های داخل مودال مسیریابی */
-#navMain, #navTaxi { display: block; }
-#navMain[hidden], #navTaxi[hidden] { display: none; }
-
 @media (max-width:360px){
   .save-title{font-size:16.5px}
   .save-warn{font-size:9px}
@@ -302,7 +298,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
     </section>
 
     <section class="save-section">
-      <button class="address-tile" data-open-nav="1" type="button">
+      <a class="address-tile" href="geo:0,0?q=36.297,59.606">
         <span class="address-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         </span>
@@ -314,7 +310,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
           مسیریابی
         </span>
-      </button>
+      </a>
 
       <button class="save-flash" data-copy-share="1" type="button">
         <span class="save-title">کپی و اشتراک‌گذاری</span>
@@ -405,7 +401,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
     </section>
 
     <section class="save-section">
-      <button class="address-tile" data-open-nav="1" type="button">
+      <a class="address-tile" href="geo:0,0?q=36.297,59.606">
         <span class="address-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         </span>
@@ -417,7 +413,7 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
           مسیریابی
         </span>
-      </button>
+      </a>
 
       <button class="save-flash" data-copy-share="1" type="button">
         <span class="save-title">کپی و اشتراک‌گذاری</span>
@@ -486,72 +482,6 @@ body{font-family:"Vazirmatn",sans-serif;background:radial-gradient(circle at top
   </div>
 </div>
 
-<!-- 🆕 مودال مسیریابی: دو مرحله‌ای -->
-<div class="modal-overlay" id="navModal">
-  <div class="modal">
-
-    <!-- پنل اول: نقشه / تاکسی -->
-    <div id="navMain">
-      <h3>مسیریابی به مرکز مشاوره پیوند</h3>
-
-      <div class="modal-actions">
-        <a class="btn btn-primary" id="navGeoLink" href="#">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 11l19-9-9 19-2-8-8-2z"/>
-          </svg>
-          مسیریابی با نقشه
-        </a>
-
-        <button class="btn btn-reserve" id="navTaxiBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 13l2-6h14l2 6"/>
-            <rect x="3" y="13" width="18" height="5" rx="1.5"/>
-            <circle cx="7" cy="18" r="1.5"/>
-            <circle cx="17" cy="18" r="1.5"/>
-            <path d="M9 10h6"/>
-          </svg>
-          تاکسی بگیرید
-        </button>
-      </div>
-
-      <button class="btn btn-outline" id="closeNavModal" type="button" style="margin-top:10px">بستن</button>
-    </div>
-
-    <!-- پنل دوم: اسنپ / تپسی -->
-    <div id="navTaxi" hidden>
-      <h3>تاکسی بگیرید</h3>
-
-      <div class="modal-actions">
-        <a class="btn btn-reserve" href="https://snapp.ir/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 13l2-6h14l2 6"/>
-            <rect x="3" y="13" width="18" height="5" rx="1.5"/>
-            <circle cx="7" cy="18" r="1.5"/>
-            <circle cx="17" cy="18" r="1.5"/>
-            <path d="M9 10h6"/>
-          </svg>
-          اسنپ
-        </a>
-
-        <a class="btn btn-reserve" href="https://tap30.ir/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 13l2-6h14l2 6"/>
-            <rect x="3" y="13" width="18" height="5" rx="1.5"/>
-            <circle cx="7" cy="18" r="1.5"/>
-            <circle cx="17" cy="18" r="1.5"/>
-            <path d="M9 10h6"/>
-          </svg>
-          تپسی
-        </a>
-      </div>
-
-      <button class="btn btn-outline" id="backToNav" type="button" style="margin-top:10px">بازگشت</button>
-      <button class="btn btn-outline" id="closeNavModal2" type="button" style="margin-top:8px">بستن</button>
-    </div>
-
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -590,8 +520,6 @@ const PROFILES = {
     fileName: "Dr-Reyhaneh-Yousefpour.vcf"
   }
 };
-
-const ADDRESS_QUERY = "مشهد، امامت ۱۱، پلاک ۵۵";
 
 let activeProfileKey = "home";
 
@@ -779,47 +707,6 @@ document.getElementById("closeReserveModal").addEventListener("click", function 
 reserveModal.addEventListener("click", function (e) {
   if (e.target === reserveModal) reserveModal.classList.remove("show");
 });
-
-/* مودال مسیریابی: دو مرحله‌ای */
-const navModal = document.getElementById("navModal");
-const navMain = document.getElementById("navMain");
-const navTaxi = document.getElementById("navTaxi");
-
-document.querySelectorAll("[data-open-nav]").forEach(btn => {
-  btn.addEventListener("click", function () {
-    navMain.hidden = false;
-    navTaxi.hidden = true;
-    navModal.classList.add("show");
-  });
-});
-
-document.getElementById("navTaxiBtn").addEventListener("click", function () {
-  navMain.hidden = true;
-  navTaxi.hidden = false;
-});
-
-document.getElementById("backToNav").addEventListener("click", function () {
-  navMain.hidden = false;
-  navTaxi.hidden = true;
-});
-
-document.getElementById("closeNavModal").addEventListener("click", function () {
-  navModal.classList.remove("show");
-});
-
-document.getElementById("closeNavModal2").addEventListener("click", function () {
-  navModal.classList.remove("show");
-});
-
-navModal.addEventListener("click", function (e) {
-  if (e.target === navModal) navModal.classList.remove("show");
-});
-
-/* لینک geo: */
-const navGeoLink = document.getElementById("navGeoLink");
-if (navGeoLink) {
-  navGeoLink.href = "geo:0,0?q=" + encodeURIComponent(ADDRESS_QUERY);
-}
 
 function getShareUrlFor(profileKey) {
   const base = location.href.split("#")[0];
